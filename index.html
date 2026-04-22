@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Database Systems — Glossary</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #181c27;
+    --border: #252b3b;
+    --accent: #4f8ef7;
+    --accent2: #a78bfa;
+    --text: #e8eaf0;
+    --muted: #8490aa;
+    --tag-bg: #1e2438;
+    --tag-text: #7ea8f8;
+    --chapter1: #4f8ef7;
+    --chapter2: #a78bfa;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* Background noise texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 24px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  header {
+    margin-bottom: 56px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 40px;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+    line-height: 1.15;
+    color: #fff;
+    margin-bottom: 16px;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--accent2);
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 300;
+  }
+
+  /* Controls */
+  .controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 36px;
+    align-items: center;
+  }
+
+  .search-wrap {
+    flex: 1;
+    min-width: 200px;
+    position: relative;
+  }
+
+  .search-wrap svg {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    pointer-events: none;
+  }
+
+  input[type="search"] {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px 10px 40px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  input[type="search"]:focus { border-color: var(--accent); }
+  input[type="search"]::placeholder { color: var(--muted); }
+
+  .filter-btns {
+    display: flex;
+    gap: 6px;
+  }
+
+  .filter-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: all 0.18s;
+    white-space: nowrap;
+  }
+
+  .filter-btn:hover { border-color: var(--accent); color: var(--text); }
+  .filter-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .filter-btn[data-filter="ch2"].active { background: var(--accent2); border-color: var(--accent2); }
+
+  /* Stats bar */
+  .stats {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 28px;
+  }
+
+  .stats span { color: var(--text); font-weight: 500; }
+
+  /* Section headers */
+  .section-letter {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    color: var(--border);
+    padding: 20px 0 8px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 4px;
+    letter-spacing: 0.05em;
+  }
+
+  /* Term cards */
+  .term-card {
+    display: grid;
+    grid-template-columns: 1fr;
+    border-bottom: 1px solid var(--border);
+    padding: 22px 0;
+    gap: 6px;
+    transition: background 0.15s;
+    animation: fadeIn 0.3s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .term-card:hover { background: rgba(79,142,247,0.03); border-radius: 4px; }
+
+  .term-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .term-name {
+    font-weight: 600;
+    font-size: 15.5px;
+    color: #fff;
+    flex: 1;
+    min-width: 160px;
+  }
+
+  .chapter-badge {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .badge-ch1 { background: rgba(79,142,247,0.15); color: var(--chapter1); }
+  .badge-ch2 { background: rgba(167,139,250,0.15); color: var(--chapter2); }
+
+  .term-def {
+    color: #b8bfd4;
+    font-size: 14px;
+    line-height: 1.75;
+    padding-left: 0;
+  }
+
+  .term-example {
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+    margin-top: 2px;
+  }
+
+  .term-example::before { content: "e.g. "; color: var(--accent); font-style: normal; font-weight: 500; }
+
+  mark {
+    background: rgba(79,142,247,0.3);
+    color: #fff;
+    border-radius: 2px;
+    padding: 0 1px;
+  }
+
+  .no-results {
+    text-align: center;
+    color: var(--muted);
+    padding: 60px 0;
+    font-size: 14px;
+    display: none;
+  }
+
+  footer {
+    margin-top: 60px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="eyebrow">Course Reference</div>
+    <h1>Database Systems<br><em>Glossary of Key Terms</em></h1>
+    <p class="subtitle">Chapters 1 & 2 · Dr. Rahman Ali · Woosong University, Kazakhstan</p>
+  </header>
+
+  <div class="controls">
+    <div class="search-wrap">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="search" id="searchInput" placeholder="Search terms or definitions…">
+    </div>
+    <div class="filter-btns">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="ch1">Chapter 1</button>
+      <button class="filter-btn" data-filter="ch2">Chapter 2</button>
+    </div>
+  </div>
+
+  <div class="stats" id="stats"></div>
+
+  <div id="glossaryContainer"></div>
+  <div class="no-results" id="noResults">No terms match your search.</div>
+
+  <footer>Source: Coronel & Morris (2020). <em>Database Systems: Design, Implementation, &amp; Management</em> (14th ed.). Cengage Learning.</footer>
+</div>
+
+<script>
+const terms = [
+  // ── CHAPTER 1 ──────────────────────────────────────────────────────────────
+  {
+    name: "Data",
+    chapter: "ch1",
+    def: "Raw facts that have not yet been processed to reveal their meaning to the end user. Data alone is hard to understand and provides little insight.",
+    example: "A student ID number, a temperature reading, or a list of names."
+  },
+  {
+    name: "Information",
+    chapter: "ch1",
+    def: "The result of processing raw data to reveal its meaning. Information consists of transformed data and facilitates decision-making.",
+    example: "A class roster report showing each student's name, grade, and attendance percentage."
+  },
+  {
+    name: "Knowledge",
+    chapter: "ch1",
+    def: "The body of information and facts about a specific subject. Knowledge implies familiarity, awareness, and understanding of information as it applies to an environment. It follows the chain: Data → Information → Knowledge.",
+    example: "A doctor's understanding of how vital signs correlate with diagnoses."
+  },
+  {
+    name: "Data Management",
+    chapter: "ch1",
+    def: "A process that focuses on data collection, storage, retrieval, processing, and analysis for decision-making. Common functions include addition, deletion, modification, and listing.",
+  },
+  {
+    name: "Database",
+    chapter: "ch1",
+    def: "A shared, integrated computer structure that stores a collection of related data of an organization, object, or person. It includes end-user data (raw facts) and metadata (data about data describing characteristics and relationships).",
+    example: "A university database storing student records, course information, and enrollment data."
+  },
+  {
+    name: "Metadata",
+    chapter: "ch1",
+    def: "Data about data. Metadata describes the characteristics of data and their relationships, such as the name of each data element, its data type, and whether it can be empty (null).",
+    example: "Knowing that 'Student_Name' is a text field with a maximum of 50 characters."
+  },
+  {
+    name: "Database Management System (DBMS)",
+    chapter: "ch1",
+    def: "A collection of programs that allows users to create and manage a database, and to store, update, delete, and retrieve data efficiently. It acts as an interface between the database and users or applications.",
+    example: "MySQL, MS Access, Oracle, PostgreSQL."
+  },
+  {
+    name: "Data Inconsistency",
+    chapter: "ch1",
+    def: "A condition in which different versions of the same data yield different (inconsistent) results. It exists when the same data appears differently in different places.",
+    example: "Sales department records a rep as 'Bill Brown' while HR records the same person as 'William G. Brown'."
+  },
+  {
+    name: "Query",
+    chapter: "ch1",
+    def: "A question or specific request for data manipulation issued by an end user or application to the DBMS, typically expressed in SQL code.",
+    example: "SELECT * FROM Students WHERE GPA > 3.5;"
+  },
+  {
+    name: "Ad-hoc Query",
+    chapter: "ch1",
+    def: "A spur-of-the-moment question asked of the database without planning in advance, created as needed rather than from a predefined report.",
+  },
+  {
+    name: "Query Result Set",
+    chapter: "ch1",
+    def: "The collection of data rows returned by a query.",
+  },
+  {
+    name: "Data Quality",
+    chapter: "ch1",
+    def: "A comprehensive approach to promoting the accuracy, completeness, consistency, validity, and timeliness of data. A DBMS does not guarantee data quality but provides a framework to facilitate data quality initiatives.",
+  },
+  {
+    name: "Single-User Database",
+    chapter: "ch1",
+    def: "A database that supports only one user at a time.",
+    example: "An MS Access database used by a small shop owner to manage inventory."
+  },
+  {
+    name: "Desktop Database",
+    chapter: "ch1",
+    def: "A single-user database specifically designed to run on a personal computer.",
+  },
+  {
+    name: "Multiuser Database",
+    chapter: "ch1",
+    def: "A database that supports multiple concurrent users.",
+  },
+  {
+    name: "Workgroup Database",
+    chapter: "ch1",
+    def: "A multiuser database that supports a small group (usually fewer than 50 users) or a specific department.",
+    example: "A university admission office database."
+  },
+  {
+    name: "Enterprise Database",
+    chapter: "ch1",
+    def: "A database that supports an entire organization and hundreds of users across many departments.",
+    example: "An entire university's management information system."
+  },
+  {
+    name: "Centralized Database",
+    chapter: "ch1",
+    def: "A database whose data is physically located at a single site.",
+    example: "A school student record system stored on one server."
+  },
+  {
+    name: "Distributed Database",
+    chapter: "ch1",
+    def: "A database whose data is spread across several different geographic sites.",
+    example: "An ATM network where each branch holds part of the data."
+  },
+  {
+    name: "Cloud Database",
+    chapter: "ch1",
+    def: "A database created and maintained using third-party cloud services. Benefits include scalability, no hardware setup, and faster deployment.",
+    example: "Netflix user data stored on Microsoft Azure or Amazon AWS."
+  },
+  {
+    name: "General-Purpose Database",
+    chapter: "ch1",
+    def: "A database that contains a wide variety of data used across multiple disciplines.",
+    example: "Census databases or ProQuest/LexisNexis."
+  },
+  {
+    name: "Discipline-Specific Database",
+    chapter: "ch1",
+    def: "A database focused on highly specific subject areas, mainly for academic or medical research.",
+    example: "CompuStat (financial data) or GIS (geospatial data)."
+  },
+  {
+    name: "Operational Database (OLTP)",
+    chapter: "ch1",
+    def: "A database that supports day-to-day operations such as sales, payments, and transactions. OLTP stands for Online Transaction Processing; its focus is accurate and immediate recording of transactions.",
+    example: "Bank transaction systems, online shopping order databases."
+  },
+  {
+    name: "Analytical Database",
+    chapter: "ch1",
+    def: "A database that focuses on historical data and business metrics for strategic decision-making, helping with forecasting, planning, and business strategy.",
+  },
+  {
+    name: "OLAP (Online Analytical Processing)",
+    chapter: "ch1",
+    def: "Tools used to retrieve, process, and model data from a data warehouse for business intelligence, reports, and business insights. Any data warehouse system is an OLAP system.",
+  },
+  {
+    name: "Structured Data",
+    chapter: "ch1",
+    def: "Fully formatted data organized in tables that allows for mathematical computation.",
+    example: "A product sales database in a spreadsheet or a student marks database."
+  },
+  {
+    name: "Unstructured Data",
+    chapter: "ch1",
+    def: "Data in its raw state without a predefined model or organized format.",
+    example: "Emails, images, videos, scanned invoice images."
+  },
+  {
+    name: "Semi-Structured Data",
+    chapter: "ch1",
+    def: "Partially organized data that contains tags or markup but is not in a strict tabular format.",
+    example: "XML databases or standard webpages."
+  },
+  {
+    name: "NoSQL Database",
+    chapter: "ch1",
+    def: "A new generation of DBMS designed for high volume and velocity of data that traditional relational databases cannot efficiently scale. Designed for huge, fast, and heterogeneous data.",
+    example: "MongoDB (document-based), Apache Cassandra (wide-column), Redis (key-value), Neo4j (graph)."
+  },
+  {
+    name: "Field",
+    chapter: "ch1",
+    def: "The smallest unit of data storage in a file system; stores one piece of information.",
+    example: "FirstName = 'Ali' or Email = 'ali@gmail.com'."
+  },
+  {
+    name: "Record",
+    chapter: "ch1",
+    def: "A collection of related fields describing one person, object, or event.",
+    example: "A single customer row containing CustomerID, FirstName, LastName, and Email."
+  },
+  {
+    name: "File",
+    chapter: "ch1",
+    def: "A collection of multiple related records.",
+    example: "A CUSTOMER file containing all customer records."
+  },
+  {
+    name: "Structural Dependence",
+    chapter: "ch1",
+    def: "A data characteristic in which a change in the database schema (structure) affects data access, requiring changes in all access programs.",
+    example: "Adding a date-of-birth field to the CUSTOMER file forces every existing program to be rewritten."
+  },
+  {
+    name: "Structural Independence",
+    chapter: "ch1",
+    def: "A data characteristic in which changes in the database schema do not affect data access, because the DBMS manages the structure automatically.",
+  },
+  {
+    name: "Data Dependence",
+    chapter: "ch1",
+    def: "A condition in which changes in data characteristics (e.g., changing a field from integer to decimal) require modifications in all programs that access the data.",
+  },
+  {
+    name: "Data Independence",
+    chapter: "ch1",
+    def: "A condition in which data access is unaffected by changes in the physical data storage characteristics, because the DBMS manages those changes automatically.",
+  },
+  {
+    name: "Data Redundancy",
+    chapter: "ch1",
+    def: "The unnecessary storage of the same data in multiple places, creating 'islands of information.' Leads to data inconsistency, increased entry errors, storage waste, and maintenance difficulty.",
+    example: "An agent's phone number stored in both the CUSTOMER file and the AGENT file."
+  },
+  {
+    name: "Data Anomaly",
+    chapter: "ch1",
+    def: "Abnormal and inconsistent information that occurs when redundant data is not updated correctly in all places. Has three types: update anomaly, insertion anomaly, and deletion anomaly.",
+  },
+  {
+    name: "Update Anomaly",
+    chapter: "ch1",
+    def: "A data anomaly that occurs when the same data exists in multiple records, making updates difficult and error-prone.",
+    example: "An agent's phone number change must be updated in every customer record where it appears."
+  },
+  {
+    name: "Insertion Anomaly",
+    chapter: "ch1",
+    def: "A data anomaly in which new data cannot be added without also adding unnecessary or dummy data.",
+    example: "A new agent cannot be recorded without creating a fake customer record to store the agent's details."
+  },
+  {
+    name: "Deletion Anomaly",
+    chapter: "ch1",
+    def: "A data anomaly in which deleting one piece of data unintentionally removes other important data.",
+    example: "Deleting all customers of an agent also deletes the agent's information."
+  },
+  {
+    name: "Database System",
+    chapter: "ch1",
+    def: "An organization of components that defines and regulates the collection, storage, management, and use of data. It provides a single unified view of data even if data is physically stored in different locations.",
+  },
+  {
+    name: "Data Dictionary",
+    chapter: "ch1",
+    def: "A DBMS component that stores metadata—data about data. It contains data definitions, data characteristics, and relationships.",
+  },
+  {
+    name: "Performance Tuning",
+    chapter: "ch1",
+    def: "Activities that make a database perform more efficiently in terms of storage and access speed.",
+  },
+  {
+    name: "Query Language",
+    chapter: "ch1",
+    def: "A nonprocedural language used by a DBMS to manipulate its data.",
+    example: "SQL (Structured Query Language)."
+  },
+  {
+    name: "Structured Query Language (SQL)",
+    chapter: "ch1",
+    def: "A powerful and flexible relational database language composed of commands that enable users to create database and table structures, perform data manipulation and data administration, and query the database to extract useful information.",
+  },
+  {
+    name: "Application Programming Interface (API)",
+    chapter: "ch1",
+    def: "Software through which applications interact with each other, transmitting data, messages, and status.",
+  },
+  {
+    name: "VLDB (Very Large Database)",
+    chapter: "ch1",
+    def: "A database that operates at petabyte scale, requiring specialized hardware and software solutions.",
+    example: "Oracle Exadata, IBM Netezza."
+  },
+
+  // ── CHAPTER 2 ──────────────────────────────────────────────────────────────
+  {
+    name: "Data Modeling",
+    chapter: "ch2",
+    def: "The iterative process of creating a specific data model that represents a determined problem domain. It evolves progressively as the model is refined.",
+    example: "Designing an entity-relationship diagram for a university enrollment system."
+  },
+  {
+    name: "Data Model",
+    chapter: "ch2",
+    def: "A representation, usually graphic, of a complex real-world data structure in a simple and understandable format. It serves as a blueprint combining narrative descriptions with graphical diagrams to provide instructions for building a database.",
+  },
+  {
+    name: "Problem Domain",
+    chapter: "ch2",
+    def: "A specific environment with well-defined scope for which a data model is designed.",
+    example: "An educational domain (examination database) or a healthcare domain (doctor's appointment database)."
+  },
+  {
+    name: "Entity",
+    chapter: "ch2",
+    def: "A person, place, thing, concept, or event about which data can be stored. One of the four basic building blocks of data models.",
+    example: "CUSTOMER, PRODUCT, ORDER, STUDENT."
+  },
+  {
+    name: "Entity Type",
+    chapter: "ch2",
+    def: "A real-world object with attributes about which data is captured and stored; defines the category.",
+    example: "CUSTOMER is an entity type."
+  },
+  {
+    name: "Entity Instance (Occurrence)",
+    chapter: "ch2",
+    def: "A specific, unique realization of an entity type.",
+    example: "Within CUSTOMER, 'John Smith' and 'Ali DinIslam' are distinct instances."
+  },
+  {
+    name: "Attribute",
+    chapter: "ch2",
+    def: "A characteristic of an entity. An attribute has a name and a data type, and stores specific information about the entity. Similar to a field in traditional file systems.",
+    example: "The CUSTOMER entity may have attributes: Customer ID, First Name, Phone Number, Credit Limit, Email."
+  },
+  {
+    name: "Relationship",
+    chapter: "ch2",
+    def: "An association between two entities. One of the four basic building blocks of data models.",
+    example: "CUSTOMER ↔ ORDER: one customer can place many orders."
+  },
+  {
+    name: "Constraint",
+    chapter: "ch2",
+    def: "A restriction placed on data, usually expressed as a rule, to ensure accuracy, validity, and consistency. Constraints maintain data integrity and enforce business rules.",
+    example: "A student's GPA must be between 0.00 and 4.00; employee salary must be between 6,000 and 350,000."
+  },
+  {
+    name: "One-to-One Relationship (1:1)",
+    chapter: "ch2",
+    def: "A relationship type in which one record in Entity A relates to exactly one record in Entity B, and vice versa.",
+    example: "PERSON ↔ NATIONAL_ID — each person has exactly one national ID."
+  },
+  {
+    name: "One-to-Many Relationship (1:M)",
+    chapter: "ch2",
+    def: "A relationship type in which one record in Entity A can be related to many records in Entity B, but each record in B relates to only one record in A.",
+    example: "CUSTOMER → INVOICE: one customer can generate many invoices, but each invoice belongs to one customer."
+  },
+  {
+    name: "Many-to-Many Relationship (M:N)",
+    chapter: "ch2",
+    def: "A relationship type in which many records in Entity A can relate to many records in Entity B. Requires a junction table for implementation in a relational database.",
+    example: "STUDENT ↔ CLASS: one student can take many classes, and one class can have many students."
+  },
+  {
+    name: "Junction Table",
+    chapter: "ch2",
+    def: "An intermediate table used to implement a many-to-many (M:N) relationship in a relational database. It holds foreign keys from both participating entities.",
+    example: "An ENROLLMENT table linking STUDENT and CLASS."
+  },
+  {
+    name: "Business Rules",
+    chapter: "ch2",
+    def: "A brief, precise, and unambiguous description of a policy, procedure, or principle within an organization. Business rules are translated into database components: entities, attributes, relationships, and constraints.",
+    example: "\"A professor may teach up to four classes per semester\" or \"A training session must have 10–30 employees.\""
+  },
+  {
+    name: "Data Decomposition",
+    chapter: "ch2",
+    def: "The process of breaking integrated data into its constituent parts and storing each part in its own dedicated table, reducing redundancy and enabling standard SQL queries.",
+    example: "Splitting a single student-schedule table into separate STUDENT, COURSE, INSTRUCTOR, and ROOM tables."
+  },
+  {
+    name: "Integrity Rules",
+    chapter: "ch2",
+    def: "Enforceable constraints within a data model that guarantee data accuracy and consistency according to the organization's business rules.",
+  },
+  {
+    name: "Naming Convention",
+    chapter: "ch2",
+    def: "A standard set of rules for naming entities, attributes, and other database objects to make them unique, distinguishable, and familiar to all stakeholders.",
+    example: "Prefix attributes with the entity name: in the CUSTOMER entity, use CUS_CREDIT_LIMIT instead of just CREDIT_LIMIT."
+  },
+  {
+    name: "Foreign Key",
+    chapter: "ch2",
+    def: "An attribute in one table that references the primary key of another table, used to link tables and establish relationships. Identified via common attributes across tables.",
+  },
+];
+
+// Sort alphabetically
+terms.sort((a,b) => a.name.localeCompare(b.name));
+
+let currentFilter = 'all';
+let currentSearch = '';
+
+function highlight(text, query) {
+  if (!query) return text;
+  const regex = new RegExp(`(${query.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`, 'gi');
+  return text.replace(regex, '<mark>$1</mark>');
+}
+
+function render() {
+  const container = document.getElementById('glossaryContainer');
+  const noResults = document.getElementById('noResults');
+  const stats = document.getElementById('stats');
+
+  const q = currentSearch.toLowerCase().trim();
+
+  const filtered = terms.filter(t => {
+    const matchFilter = currentFilter === 'all' || t.chapter === currentFilter;
+    const matchSearch = !q ||
+      t.name.toLowerCase().includes(q) ||
+      t.def.toLowerCase().includes(q) ||
+      (t.example && t.example.toLowerCase().includes(q));
+    return matchFilter && matchSearch;
+  });
+
+  stats.innerHTML = `Showing <span>${filtered.length}</span> of <span>${terms.length}</span> terms`;
+
+  if (filtered.length === 0) {
+    container.innerHTML = '';
+    noResults.style.display = 'block';
+    return;
+  }
+  noResults.style.display = 'none';
+
+  // Group by first letter
+  const groups = {};
+  filtered.forEach(t => {
+    const letter = t.name[0].toUpperCase();
+    if (!groups[letter]) groups[letter] = [];
+    groups[letter].push(t);
+  });
+
+  let html = '';
+  Object.keys(groups).sort().forEach(letter => {
+    html += `<div class="section-letter">${letter}</div>`;
+    groups[letter].forEach(t => {
+      const badgeClass = t.chapter === 'ch1' ? 'badge-ch1' : 'badge-ch2';
+      const badgeLabel = t.chapter === 'ch1' ? 'Ch. 1' : 'Ch. 2';
+      html += `
+        <div class="term-card" data-chapter="${t.chapter}">
+          <div class="term-header">
+            <div class="term-name">${highlight(t.name, q)}</div>
+            <span class="chapter-badge ${badgeClass}">${badgeLabel}</span>
+          </div>
+          <div class="term-def">${highlight(t.def, q)}</div>
+          ${t.example ? `<div class="term-example">${highlight(t.example, q)}</div>` : ''}
+        </div>`;
+    });
+  });
+
+  container.innerHTML = html;
+}
+
+document.getElementById('searchInput').addEventListener('input', e => {
+  currentSearch = e.target.value;
+  render();
+});
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentFilter = btn.dataset.filter;
+    render();
+  });
+});
+
+render();
+</script>
+</body>
+</html>
